@@ -43,9 +43,7 @@ const Preloader: React.FC = () => {
                  >
                 </lottie-player>
             </div>
-            <div className="text-3xl font-bold text-white mt-4">
-                Sols<span className="text-brand-gold">T</span>ice
-            </div>
+            <img src="/solstice-logo.png" alt="Solstice Universal Links Ltd" className="mt-4 h-14 w-auto max-w-[240px] object-contain" />
             <p className="text-white opacity-80 mt-2">Cultivating Quality, Delivering Trust...</p>
         </motion.div>
     );

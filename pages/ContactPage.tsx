@@ -7,8 +7,11 @@ import { Button } from '../components/ui/Button';
 import { Input } from '../components/ui/Input';
 import { Textarea } from '../components/ui/Textarea';
 import { Label } from '../components/ui/Label';
+import { requireSupabase } from '../lib/supabase';
 
 const ContactPage: React.FC = () => {
+  const [status,setStatus]=React.useState('');
+  const submit=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();const form=e.currentTarget;setStatus('Sending…');const d=new FormData(form);const {error}=await requireSupabase().from('inquiries').insert({name:d.get('name'),email:d.get('email'),subject:d.get('subject'),message:d.get('message')});setStatus(error?error.message:'Message sent. Thank you.');if(!error)form.reset();};
   return (
     <AnimatedPage>
       <AnimatedSection>
@@ -24,35 +27,36 @@ const ContactPage: React.FC = () => {
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12">
           <div>
             <SectionTitle>Send Us a Message</SectionTitle>
-            <form className="space-y-6">
+            <form className="space-y-6" onSubmit={submit}>
               <div>
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" type="text" placeholder="John Doe" />
+                <Input id="name" name="name" type="text" required placeholder="John Doe" />
               </div>
               <div>
                 <Label htmlFor="email">Email Address</Label>
-                <Input id="email" type="email" placeholder="you@example.com" />
+                <Input id="email" name="email" type="email" required placeholder="you@example.com" />
               </div>
               <div>
                 <Label htmlFor="subject">Subject</Label>
-                <Input id="subject" type="text" placeholder="Inquiry about Cashew Nuts" />
+                <Input id="subject" name="subject" type="text" placeholder="How can we help?" />
               </div>
               <div>
                 <Label htmlFor="message">Message</Label>
-                <Textarea id="message" placeholder="Your message..." rows={5} />
+                <Textarea id="message" name="message" required placeholder="Your message..." rows={5} />
               </div>
               <Button type="submit" className="w-full">Send Message</Button>
+              {status&&<p role="status">{status}</p>}
             </form>
           </div>
           <div className="space-y-8">
             <SectionTitle>Contact Information</SectionTitle>
             <div className="space-y-4 text-lg">
-              <p><strong>Address:</strong> 174 Emir’s Palace Road, Kano Municipal, Nigeria</p>
+              <p><strong>Address:</strong> No. 174, Emir’s Palace Road, Kano, Kano State, Nigeria (please confirm current address)</p>
               <p><strong>Phone:</strong> <a href="tel:+2348052444482" className="text-brand-green hover:underline dark:text-brand-gold">
 +234 805 244 4482
 </a></p>
-              <p><strong>Email:</strong> <a href="mailto:info@solsticeagro.com" className="text-brand-green hover:underline dark:text-brand-gold">
-info@solsticeagro.com
+              <p><strong>Email:</strong> <a href="mailto:info@solstice.com.ng" className="text-brand-green hover:underline dark:text-brand-gold">
+info@solstice.com.ng
 </a></p>
             </div>
              <div className="h-80 bg-gray-200 rounded-lg overflow-hidden">

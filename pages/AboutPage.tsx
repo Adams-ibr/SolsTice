@@ -6,14 +6,14 @@ import FaqItem from '../components/FaqItem';
 import AnimatedPage from '../components/AnimatedPage';
 import AnimatedSection from '../components/AnimatedSection';
 import SectionTitle from '../components/SectionTitle';
-import { LinkedInIcon, TwitterIcon } from '../components/icons';
+
 
 
 const FAQS = [
-    { q: 'What products do you specialize in?', a: 'We specialize in a range of premium Nigerian agricultural commodities, including Raw Cashew Nuts, Dried Split Ginger, Sesame Seeds, and Soybeans, among others.' },
-    { q: 'Where do you source your products from?', a: 'We source our products directly from trusted local farmers and cooperatives across Nigeria, ensuring freshness, quality, and fair compensation for the producers.' },
-    { q: 'Can you handle large international orders?', a: 'Absolutely. We have the capacity and expertise to handle large-scale international orders, managing everything from sourcing and quality control to logistics and documentation.' },
-    { q: 'What quality standards do you follow?', a: 'Our products adhere to strict international quality standards. We conduct rigorous inspections and testing at various stages of the supply chain to ensure our clients receive only the best.' },
+    { q: 'What does the company do?', a: 'Its registered scope spans trading and procurement, agricultural products, import and export, construction, road logistics, energy-related services and property. Specific engagements depend on capability and required approvals.' },
+    { q: 'Where is the company registered?', a: 'The registered office is listed as No. 174, Emir’s Palace Road, Kano, Kano State, Nigeria. Please contact the company to confirm current address details.' },
+    { q: 'Can the company undertake regulated or large-scale work?', a: 'Each opportunity is assessed against available resources, eligibility requirements and current regulatory approvals. Please share the scope so the company can confirm whether it is able to participate.' },
+    { q: 'Are project history and certifications available?', a: 'Please request current supporting documents for the specific engagement. Registration objects do not establish completed projects, active sector licences or company-wide certifications.' },
 ];
 
 const containerVariants = {
@@ -41,8 +41,8 @@ const AboutPage: React.FC = () => {
       <AnimatedSection>
         <section className="bg-brand-green text-white pt-32 pb-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold">About SolsTice Agro Exports</h1>
-            <p className="text-xl mt-4 max-w-3xl mx-auto">Connecting Africa's agricultural bounty with the global market through integrity, quality, and reliability.</p>
+            <h1 className="text-4xl font-bold">About Solstice Universal Links Ltd</h1>
+            <p className="text-xl mt-4 max-w-3xl mx-auto">A Nigerian private company limited by shares, incorporated under the Companies and Allied Matters Act 2020. RC 7093324.</p>
           </div>
         </section>
       </AnimatedSection>
@@ -51,16 +51,19 @@ const AboutPage: React.FC = () => {
         <section className="py-20">
           <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl font-bold text-brand-green dark:text-gray-100 mb-4">Our Story</h2>
+              <h2 className="text-3xl font-bold text-brand-green dark:text-gray-100 mb-4">Who We Are</h2>
               <p className="text-gray-600 dark:text-gray-400 mb-4">
-                SolsTice Agro Exports was founded with a clear mission: to create a transparent and efficient bridge between Nigerian farmers and the international market. We saw the immense potential of Africa's agricultural sector and were driven to unlock it by building a company grounded in fair trade, quality assurance, and exceptional customer service.
+                The company has a diversified registered commercial mandate spanning general trading, procurement, agriculture, import and export, construction, energy-related services, road logistics and property.
               </p>
               <p className="text-gray-600 dark:text-gray-400">
-                Over the years, we have grown into a trusted name in the agro-commodity trading industry, known for our unwavering commitment to our clients and our partner farmers. We are passionate about showcasing the best of African agriculture on the world stage.
+                Our registered scope describes the areas in which the company may pursue opportunities; each engagement is assessed against available people, resources, and current regulatory approvals. Company registration alone does not represent completed project history or operating licences.
               </p>
             </div>
             <div>
-              <img src="https://picsum.photos/seed/farmers/600/400" alt="Farmers in a field" className="rounded-lg shadow-xl" loading="lazy" />
+              <figure>
+                <img src="/hibiscus.jpg" alt="Dried red hibiscus calyces" className="aspect-[3/2] w-full rounded-lg object-cover shadow-xl" loading="lazy" />
+                <figcaption className="mt-2 text-xs text-gray-500">Photo by P1898, <a className="underline" href="https://commons.wikimedia.org/wiki/File:Dried_herbs_2026-05-24_Philippines_03.jpg">Wikimedia Commons</a>, <a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (cropped).</figcaption>
+              </figure>
             </div>
           </div>
         </section>
@@ -83,7 +86,7 @@ const AboutPage: React.FC = () => {
 
       <AnimatedSection className="py-20">
         <div className="container mx-auto px-4 text-center">
-          <SectionTitle>Meet Our Leadership</SectionTitle>
+          <SectionTitle>Governance</SectionTitle>
           <motion.div 
             className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto"
             variants={containerVariants}

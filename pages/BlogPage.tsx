@@ -1,7 +1,7 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { BLOG_POSTS } from '../constants';
+import { usePosts } from '../lib/content';
 import BlogPostCard from '../components/BlogPostCard';
 import AnimatedPage from '../components/AnimatedPage';
 import AnimatedSection from '../components/AnimatedSection';
@@ -19,23 +19,13 @@ const containerVariants = {
 };
 
 const BlogPage: React.FC = () => {
-  const [loading, setLoading] = React.useState(true);
+  const { posts: BLOG_POSTS, loading } = usePosts();
   const [searchTerm, setSearchTerm] = React.useState('');
-  const [filteredPosts, setFilteredPosts] = React.useState(BLOG_POSTS);
+  const filteredPosts = BLOG_POSTS.filter(post => post.title.toLowerCase().includes(searchTerm.toLowerCase()) || post.excerpt.toLowerCase().includes(searchTerm.toLowerCase()));
 
-  React.useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
 
-  React.useEffect(() => {
-    const lowercasedFilter = searchTerm.toLowerCase();
-    const filtered = BLOG_POSTS.filter(post =>
-      post.title.toLowerCase().includes(lowercasedFilter) ||
-      post.excerpt.toLowerCase().includes(lowercasedFilter)
-    );
-    setFilteredPosts(filtered);
-  }, [searchTerm]);
+
+
 
   return (
     <AnimatedPage>

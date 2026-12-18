@@ -2,13 +2,14 @@
 import * as React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { NAV_LINKS } from '../constants';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 
 const Header: React.FC = () => {
     const [isOpen, setIsOpen] = React.useState(false);
     const [isScrolled, setIsScrolled] = React.useState(false);
     const location = useLocation();
+    const reduceMotion = useReducedMotion();
 
     React.useEffect(() => {
         const handleScroll = () => {
@@ -23,10 +24,10 @@ const Header: React.FC = () => {
     }, [location.pathname]);
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 shadow-md backdrop-blur-sm dark:bg-gray-900/80' : 'bg-transparent'}`}>
+        <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled ? 'bg-white/90 shadow-md backdrop-blur-md dark:bg-gray-900/90' : 'bg-gray-950/50 shadow-md backdrop-blur-sm'}`}>
             <div className="container mx-auto px-4 flex justify-between items-center py-2">
-                <Link to="/" className={`text-2xl font-bold transition-colors ${isScrolled ? 'text-brand-green' : 'text-white'}`}>
-                    Sols<span className="text-brand-gold">T</span>ice
+                <Link to="/" aria-label="Solstice Universal Links Ltd home" className="flex items-center">
+                    <img src="/solstice-logo.png" alt="Solstice Universal Links Ltd" className="h-12 w-auto max-w-[210px] object-contain" />
                 </Link>
                 <div className="hidden md:flex items-center">
                     <nav className="flex items-center space-x-8">
@@ -62,9 +63,9 @@ const Header: React.FC = () => {
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
-                        initial={{ opacity: 0, height: 0 }}
+                        initial={reduceMotion ? false : { opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
-                        exit={{ opacity: 0, height: 0 }}
+                        exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
                         className="md:hidden bg-white dark:bg-gray-900"
                     >
                         <nav className="flex flex-col items-center py-4 space-y-4">

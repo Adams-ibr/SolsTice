@@ -5,6 +5,7 @@ import { Button } from './ui/Button';
 import { Input } from './ui/Input';
 import { Textarea } from './ui/Textarea';
 import { Label } from './ui/Label';
+import { requireSupabase } from '../lib/supabase';
 
 interface InquiryPopupProps {
   productName: string;
@@ -22,6 +23,8 @@ const modalVariants = {
 };
 
 const InquiryPopup: React.FC<InquiryPopupProps> = ({ productName, onClose }) => {
+  const [status,setStatus]=React.useState('');
+  const submit=async(e:React.FormEvent<HTMLFormElement>)=>{e.preventDefault();setStatus('Sending…');const d=new FormData(e.currentTarget);const {error}=await requireSupabase().from('inquiries').insert({name:d.get('name'),email:d.get('email'),product_name:productName,quantity:d.get('quantity'),message:d.get('message')});if(error)setStatus(error.message);else{setStatus('Inquiry sent. Thank you.');setTimeout(onClose,1200);}};
   return (
     <AnimatePresence>
       <motion.div
@@ -38,26 +41,26 @@ const InquiryPopup: React.FC<InquiryPopupProps> = ({ productName, onClose }) => 
           onClick={(e) => e.stopPropagation()} // Prevent closing when clicking inside modal
         >
           <h2 className="text-2xl font-bold text-brand-green dark:text-gray-100 mb-4">Inquiry for {productName}</h2>
-          <form className="space-y-4">
+          <form className="space-y-4" onSubmit={submit}>
             <div>
               <Label htmlFor="inquiry-name">Full Name</Label>
-              <Input id="inquiry-name" type="text" placeholder="Your Name" />
+              <Input id="inquiry-name" name="name" required type="text" placeholder="Your Name" />
             </div>
             <div>
               <Label htmlFor="inquiry-email">Email</Label>
-              <Input id="inquiry-email" type="email" placeholder="Your Email" />
+              <Input id="inquiry-email" name="email" required type="email" placeholder="Your Email" />
             </div>
             <div>
               <Label htmlFor="inquiry-quantity">Expected Quantity (MT)</Label>
-              <Input id="inquiry-quantity" type="number" placeholder="e.g., 100" />
+              <Input id="inquiry-quantity" name="quantity" type="number" placeholder="e.g., 100" />
             </div>
             <div>
               <Label htmlFor="inquiry-message">Message</Label>
-              <Textarea id="inquiry-message" placeholder="Any specific requirements..." rows={4} />
+              <Textarea id="inquiry-message" name="message" placeholder="Any specific requirements..." rows={4} />
             </div>
             <div className="flex justify-end space-x-4">
               <Button type="button" variant="outline" onClick={onClose}>Cancel</Button>
-              <Button type="submit">Submit Inquiry</Button>
+              <Button type="submit">Submit Inquiry</Button>{status&&<p role="status">{status}</p>}
             </div>
           </form>
         </motion.div>

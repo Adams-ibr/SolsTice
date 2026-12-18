@@ -1,16 +1,16 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { SourcingIcon, QualityIcon, ProcessingIcon, DocumentationIcon, ShipmentIcon, SupportIcon, ConsultationIcon } from './icons';
 import SectionTitle from './SectionTitle';
 
 const processSteps = [
-    { name: 'Initial Consultation', description: 'We start by understanding your specific needs, quantity requirements, and quality specifications.', icon: <ConsultationIcon /> },
-    { name: 'Sourcing & Procurement', description: 'Leveraging our network, we source the finest commodities directly from trusted farms.', icon: <SourcingIcon /> },
-    { name: 'Rigorous Quality Checks', description: 'Every batch undergoes strict quality assurance tests to meet international standards.', icon: <QualityIcon /> },
+    { name: 'Initial Consultation', description: 'Clarify objectives, specifications, acceptance criteria and delivery requirements.', icon: <ConsultationIcon /> },
+    { name: 'Sourcing & Procurement', description: 'Assess supplier options and confirm sourcing capability and commercial terms.', icon: <SourcingIcon /> },
+    { name: 'Rigorous Quality Checks', description: 'Agree inspection criteria and document checks appropriate to the engagement.', icon: <QualityIcon /> },
     { name: 'Processing & Packaging', description: 'Products are carefully processed and packaged according to your custom requirements for safe transit.', icon: <ProcessingIcon /> },
-    { name: 'Documentation & Logistics', description: 'We handle all export paperwork and logistics, ensuring a smooth customs clearance process.', icon: <DocumentationIcon /> },
-    { name: 'Shipment & Delivery', description: 'Your order is shipped securely, with real-time tracking until it reaches your destination port.', icon: <ShipmentIcon /> },
+    { name: 'Documentation & Logistics', description: 'Coordinate documentation and logistics with qualified providers where required.', icon: <DocumentationIcon /> },
+    { name: 'Shipment & Delivery', description: 'Confirm delivery arrangements and provide updates against agreed milestones.', icon: <ShipmentIcon /> },
     { name: 'Post-Delivery Support', description: 'Our commitment doesn\'t end on delivery. We provide support to ensure your complete satisfaction.', icon: <SupportIcon /> },
 ];
 
@@ -30,14 +30,15 @@ const itemVariants = {
 };
 
 const ExportProcessFlow: React.FC = () => {
+    const reduceMotion = useReducedMotion();
     return (
         <div className="container mx-auto px-4">
-            <SectionTitle>Our Seamless Export Process</SectionTitle>
+            <SectionTitle>A Proposed Engagement Process</SectionTitle>
             <div className="max-w-3xl mx-auto">
                 <motion.div 
                     className="relative"
                     variants={containerVariants}
-                    initial="hidden"
+                    initial={reduceMotion ? false : 'hidden'}
                     whileInView="visible"
                     viewport={{ once: true, amount: 0.2 }}
                 >

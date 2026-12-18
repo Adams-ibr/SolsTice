@@ -7,9 +7,9 @@ const CallToAction: React.FC = () => {
   return (
     <AnimatedSection className="bg-brand-dark">
       <div className="container mx-auto px-4 py-20 text-center">
-        <h2 className="text-3xl font-bold text-white mb-4">Ready to Source Premium Agro-Commodities?</h2>
+        <h2 className="text-3xl font-bold text-white mb-4">Discuss a Business Requirement</h2>
         <p className="text-lg text-gray-300 max-w-2xl mx-auto mb-8">
-          Let us be your trusted partner in connecting you with the best of African agriculture. Contact us today for a quote or to discuss your specific needs.
+          Share your requirements with Solstice Universal Links Ltd. We assess each opportunity against its scope, available resources and applicable approvals.
         </p>
         <Link 
           to="/contact" 

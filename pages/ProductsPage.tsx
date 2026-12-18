@@ -1,7 +1,7 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
 import { motion } from 'framer-motion';
-import { PRODUCTS } from '../constants';
+import { useProducts } from '../lib/content';
 import ProductCard from '../components/ProductCard';
 import AnimatedPage from '../components/AnimatedPage';
 import AnimatedSection from '../components/AnimatedSection';
@@ -26,15 +26,13 @@ const containerVariants = {
   },
 };
 
+const CURRENT_PRODUCTS = ['Hibiscus flower', 'Hibiscus siftings', 'Hibiscus seeds', 'Tigernut', 'Cashew nut', 'Groundnut', 'Sesame seeds', 'Soybeans', 'Tamarind', 'Wheat', 'Orange peels', 'Cassia tora', 'Dried split ginger'];
+
 const ProductsPage: React.FC = () => {
-  const [loading, setLoading] = React.useState(true);
+  const { products: PRODUCTS, loading } = useProducts();
   const [isGeneratingPdf, setIsGeneratingPdf] = React.useState(false);
 
-  React.useEffect(() => {
-    // Simulate network delay
-    const timer = setTimeout(() => setLoading(false), 1500);
-    return () => clearTimeout(timer);
-  }, []);
+
 
   const handleDownloadCatalog = () => {
     setIsGeneratingPdf(true);
@@ -47,7 +45,7 @@ const ProductsPage: React.FC = () => {
             doc.setFontSize(22);
             doc.setFont('helvetica', 'bold');
             doc.setTextColor('#1A472A');
-            doc.text("SolsTice Agro Exports", 14, 22);
+            doc.text("Solstice Universal Links Ltd", 14, 22);
             doc.setFontSize(16);
             doc.setFont('helvetica', 'normal');
             doc.setTextColor('#D4AF37');
@@ -57,13 +55,12 @@ const ProductsPage: React.FC = () => {
 
             // Table
             const tableColumn = ["Product Name", "Description", "Origin", "Price per Ton", "Harvest Season"];
-            const tableRows = PRODUCTS.map(product => [
-                product.name,
-                product.description,
-                product.origin,
-                product.pricePerTon,
-                product.harvestSeason,
-            ]);
+            const listedProducts = PRODUCTS.map(product => [product.name, product.description, product.origin, product.pricePerTon, product.harvestSeason]);
+            const managedNames = new Set(PRODUCTS.map(product => product.name.toLowerCase().trim()));
+            const currentRange = CURRENT_PRODUCTS
+                .filter(name => !managedNames.has(name.toLowerCase().trim()))
+                .map(name => [name, "Contact us for specifications and availability.", "Nigeria", "On request", ""]);
+            const tableRows = [...listedProducts, ...currentRange];
 
             doc.autoTable({
                 head: [tableColumn],
@@ -96,7 +93,7 @@ const ProductsPage: React.FC = () => {
                         doc.internal.pageSize.height - 10
                     );
                     doc.text(
-                        `© ${new Date().getFullYear()} SolsTice Agro Exports`,
+                        `© ${new Date().getFullYear()} Solstice Universal Links Ltd`,
                         doc.internal.pageSize.width - data.settings.margin.right,
                         doc.internal.pageSize.height - 10,
                         { align: 'right' }
@@ -119,8 +116,8 @@ const ProductsPage: React.FC = () => {
       <AnimatedSection>
         <section className="bg-brand-green text-white pt-32 pb-20">
           <div className="container mx-auto px-4 text-center">
-            <h1 className="text-4xl font-bold">Our Agricultural Commodities</h1>
-            <p className="text-xl mt-4 max-w-3xl mx-auto">Discover our range of premium, ethically sourced products from Nigeria.</p>
+            <h1 className="text-4xl font-bold">Goods and Supply Opportunities</h1>
+            <p className="text-xl mt-4 max-w-3xl mx-auto">Our current product range includes agricultural commodities and processed produce. Contact us to discuss specifications and availability.</p>
             <div className="mt-8">
                 <Button 
                     onClick={handleDownloadCatalog} 
@@ -144,21 +141,12 @@ const ProductsPage: React.FC = () => {
 
       <AnimatedSection className="py-20 bg-brand-light dark:bg-gray-800">
         <div className="container mx-auto px-4">
-          <SectionTitle>All Products</SectionTitle>
-          {loading ? (
-            <ProductGridSkeleton count={PRODUCTS.length} />
-          ) : (
-            <motion.div 
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
-              variants={containerVariants}
-              initial="hidden"
-              animate="visible"
-            >
-              {PRODUCTS.map(product => (
-                <ProductCard key={product.id} product={product} />
-              ))}
-            </motion.div>
-          )}
+          <SectionTitle>Current Listings</SectionTitle>
+          <p className="mx-auto mb-10 max-w-2xl text-center text-gray-600 dark:text-gray-300">Products currently handled by Solstice Universal Links Ltd.</p>
+          <motion.div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4" variants={containerVariants} initial="hidden" animate="visible">
+            {CURRENT_PRODUCTS.map((name, index) => <div key={name} className="rounded-xl bg-white p-5 shadow-sm dark:bg-gray-900"><span className="mb-3 grid h-9 w-9 place-items-center rounded-full bg-brand-light text-sm font-bold text-brand-green dark:bg-gray-700 dark:text-brand-gold">{String(index + 1).padStart(2, '0')}</span><h3 className="font-semibold text-brand-green dark:text-gray-100">{name}</h3></div>)}
+          </motion.div>
+          {!loading && PRODUCTS.length > 0 && <div className="mt-14"><SectionTitle>Detailed Listings</SectionTitle><div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">{PRODUCTS.map(product => <ProductCard key={product.id} product={product} />)}</div></div>}
         </div>
       </AnimatedSection>
     </AnimatedPage>

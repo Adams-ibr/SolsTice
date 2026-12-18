@@ -1,6 +1,6 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Header from './components/Header';
 import Footer from './components/Footer';
@@ -15,6 +15,8 @@ import BlogPage from './pages/BlogPage';
 import BlogPostPage from './pages/BlogPostPage';
 import Preloader from './components/Preloader';
 import { ThemeProvider } from './contexts/ThemeContext';
+import AdminPage from './pages/AdminPage';
+import PageTransition from './components/PageTransition';
 
 const ScrollToTop = () => {
   const { pathname } = useLocation();
@@ -40,6 +42,7 @@ function App() {
       <AnimatePresence>
         {loading && <Preloader />}
       </AnimatePresence>
+      <PageTransition />
       
       <motion.div
         initial={{ opacity: 0 }}
@@ -60,6 +63,7 @@ function App() {
                 <Route path="/blog" element={<BlogPage />} />
                 <Route path="/blog/:slug" element={<BlogPostPage />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/admin" element={<AdminPage />} />
               </Routes>
             </AnimatePresence>
           </main>
@@ -73,9 +77,9 @@ function App() {
 
 const Root = () => (
     <ThemeProvider>
-        <HashRouter>
+        <BrowserRouter>
             <App />
-        </HashRouter>
+        </BrowserRouter>
     </ThemeProvider>
 )
 

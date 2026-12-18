@@ -2,7 +2,7 @@
 import * as React from 'react';
 import type { BlogPost } from '../types';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 
 interface BlogPostCardProps {
   post: BlogPost;
@@ -18,16 +18,17 @@ const itemVariants = {
 };
 
 const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
+  const reduceMotion = useReducedMotion();
   return (
     <motion.div 
       className="bg-white rounded-lg overflow-hidden group dark:bg-gray-800 dark:border dark:border-gray-700"
       variants={itemVariants}
-      whileHover={{ 
+      whileHover={reduceMotion ? undefined : {
         y: -5, 
         scale: 1.02, 
         boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" 
       }}
-      transition={{ type: 'spring', stiffness: 300 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 22 }}
     >
       <img className="w-full h-56 object-cover object-center" src={post.imageUrl} alt={post.title} loading="lazy" />
       <div className="p-6">

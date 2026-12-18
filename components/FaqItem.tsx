@@ -1,6 +1,6 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 interface FaqItemProps {
   question: string;
@@ -13,6 +13,7 @@ const itemVariants = {
 };
 
 const FaqItem: React.FC<FaqItemProps> = ({ question, answer }) => {
+  const reduceMotion = useReducedMotion();
   const [isOpen, setIsOpen] = React.useState(false);
 
   return (
@@ -26,10 +27,10 @@ const FaqItem: React.FC<FaqItemProps> = ({ question, answer }) => {
         aria-expanded={isOpen}
       >
         <span>{question}</span>
-        <motion.svg
+          <motion.svg
           className="w-6 h-6"
           animate={{ rotate: isOpen ? 180 : 0 }}
-          transition={{ duration: 0.3 }}
+          transition={{ duration: reduceMotion ? 0 : 0.3 }}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -41,10 +42,10 @@ const FaqItem: React.FC<FaqItemProps> = ({ question, answer }) => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
+            initial={reduceMotion ? false : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: 'easeInOut' }}
+            transition={{ duration: reduceMotion ? 0 : 0.3, ease: 'easeInOut' }}
             className="mt-4 text-gray-600 dark:text-gray-400"
           >
             <p className="pb-4">{answer}</p>

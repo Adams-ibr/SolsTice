@@ -1,7 +1,7 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { BLOG_POSTS } from '../constants';
+import { usePosts } from '../lib/content';
 import AnimatedPage from '../components/AnimatedPage';
 import AnimatedSection from '../components/AnimatedSection';
 import SectionTitle from '../components/SectionTitle';
@@ -9,8 +9,10 @@ import Breadcrumbs from '../components/Breadcrumbs';
 
 const BlogPostPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { posts: BLOG_POSTS, loading } = usePosts();
   const post = BLOG_POSTS.find(p => p.slug === slug);
 
+  if (loading) return <div className="py-40 text-center">Loading article…</div>;
   if (!post) {
     return (
       <AnimatedPage>

@@ -1,7 +1,7 @@
 // FIX: Using a namespace import for React to solve JSX intrinsic element type errors.
 import * as React from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { PRODUCTS } from '../constants';
+import { useProducts } from '../lib/content';
 import AnimatedPage from '../components/AnimatedPage';
 import AnimatedSection from '../components/AnimatedSection';
 import { Button } from '../components/ui/Button';
@@ -10,9 +10,11 @@ import Breadcrumbs from '../components/Breadcrumbs';
 
 const ProductDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
+  const { products: PRODUCTS, loading } = useProducts();
   const product = PRODUCTS.find(p => p.slug === slug);
   const [showInquiry, setShowInquiry] = React.useState(false);
 
+  if (loading) return <div className="py-40 text-center">Loading product…</div>;
   if (!product) {
     return (
       <AnimatedPage>
